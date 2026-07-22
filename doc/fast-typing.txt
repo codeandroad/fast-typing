@@ -1,0 +1,117 @@
+*fast-typing.txt*                 Practice typing any text buffer
+
+===============================================================================
+CONTENTS                                                   *fast-typing-contents*
+
+1. Introduction                                      |fast-typing-introduction|
+2. Getting started                                   |fast-typing-start|
+3. Commands                                          |fast-typing-commands|
+4. Configuration                                     |fast-typing-configuration|
+5. Statistics                                        |fast-typing-statistics|
+6. Highlights                                        |fast-typing-highlights|
+
+===============================================================================
+1. INTRODUCTION                                    *fast-typing-introduction*
+
+fast-typing.nvim creates a temporary practice buffer from the current text
+buffer. Reference lines appear in gray as virtual text. Each editable line
+immediately beneath a reference line receives per-character correct or wrong
+highlighting. The source buffer is never modified.
+
+Only one training session is active at a time. Stopping freezes an attempt;
+closing restores the original buffer.
+
+===============================================================================
+2. GETTING STARTED                                       *fast-typing-start*
+
+Open a prose or source-code file and run: >
+
+  :TypeStart
+<
+Use a session-specific target: >
+
+  :TypeStart 80
+<
+Type beneath the gray line. The default Insert-mode mappings are:
+
+  <CR>       Move to the next practice line.
+  <S-CR>     Move to the previous practice line.
+
+Leave Insert mode and use |:TypeStop| to pause. Use |:TypeClose| when done.
+
+===============================================================================
+3. COMMANDS                                           *fast-typing-commands*
+
+                                                *:TypeStart*
+:TypeStart [WPM]      Start training from the current normal text buffer.
+                      WPM is an optional positive session target.
+
+                                                *:TypeStop*
+:TypeStop             Stop the timer and make the practice buffer read-only.
+
+                                                *:TypeResume*
+:TypeResume           Resume a stopped or completed session.
+
+                                                *:TypeRestart*
+:TypeRestart          Clear typed text, reset the timer, and start again.
+
+                                                *:TypeStats*
+:TypeStats            Reopen or refresh the statistics window.
+
+                                                *:TypeClose*
+:TypeClose            Close training and restore the original source buffer.
+
+===============================================================================
+4. CONFIGURATION                                 *fast-typing-configuration*
+
+Call setup once from your plugin configuration: >lua
+
+  require("fast-typing").setup({
+    target_wpm = 60,
+    update_interval_ms = 100,
+    auto_start_insert = true,
+    auto_finish = true,
+    float = {
+      enabled = true,
+      width = 38,
+      border = "rounded",
+      position = "top_right",
+      row = 1,
+      col = 1,
+      title = " Fast Typing ",
+    },
+    mappings = {
+      next_line = "<CR>",
+      previous_line = "<S-CR>",
+    },
+  })
+<
+float.position accepts top_left, top_right, bottom_left, or bottom_right.
+Mapping values may be empty strings. Practice mappings are buffer-local.
+
+Run `:checkhealth fast-typing` to verify the Neovim version and plugin modules.
+
+===============================================================================
+5. STATISTICS                                       *fast-typing-statistics*
+
+WPM             (typed characters / 5) / elapsed minutes.
+Errors          Wrong positional characters plus extra characters. Missing
+                characters are not errors until something is typed there.
+Accuracy        Correct typed characters / all typed characters.
+Progress        Typed characters / reference characters, capped at 100%.
+Completion      Every practice line exactly matches its reference line.
+
+Newline separators are excluded from character totals. UTF-8 characters are
+counted as individual characters rather than bytes.
+
+===============================================================================
+6. HIGHLIGHTS                                       *fast-typing-highlights*
+
+FastTypingReference       Gray reference material; links to Comment.
+FastTypingCorrect         Correct typed characters; links to DiagnosticOk.
+FastTypingWrong           Wrong typed characters; links to DiagnosticError.
+FastTypingStats           Statistics window; links to NormalFloat.
+FastTypingStatsBorder     Statistics border; links to FloatBorder.
+FastTypingStatsTitle      Statistics title; links to FloatTitle.
+
+vim:tw=78:ts=8:noet:ft=help:norl:
