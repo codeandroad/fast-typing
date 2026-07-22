@@ -213,6 +213,23 @@ local function set_autocommands(session)
       end
     end,
   })
+  vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+    group = session.augroup,
+    buffer = session.training_buffer,
+    callback = function()
+      if current == session then
+        ui.reposition(session)
+      end
+    end,
+  })
+  vim.api.nvim_create_autocmd("WinScrolled", {
+    group = session.augroup,
+    callback = function()
+      if current == session then
+        ui.reposition(session)
+      end
+    end,
+  })
   vim.api.nvim_create_autocmd("BufWipeout", {
     group = session.augroup,
     buffer = session.training_buffer,
@@ -383,8 +400,16 @@ function M.show_stats()
     return nil
   end
   M.refresh(false)
-  ui.update(current)
+  ui.show(current)
   return current.stats
+end
+
+function M.toggle_stats()
+  if not current or current.state == "closed" then
+    util.notify("No training session is available", vim.log.levels.WARN)
+    return nil
+  end
+  return ui.toggle(current)
 end
 
 function M.close(options)

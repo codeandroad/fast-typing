@@ -31,6 +31,10 @@ function M.stats()
   return session.show_stats()
 end
 
+function M.toggle_stats()
+  return session.toggle_stats()
+end
+
 function M.get_session()
   return session.get_current()
 end

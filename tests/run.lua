@@ -20,6 +20,7 @@ typing.setup({
 
 check(vim.fn.exists(":TypeStart") == 2, "TypeStart command was not registered")
 check(vim.fn.exists(":TypeStop") == 2, "TypeStop command was not registered")
+check(vim.fn.exists(":TypeStatsToggle") == 2, "TypeStatsToggle command was not registered")
 
 local source = vim.api.nvim_create_buf(true, false)
 vim.api.nvim_set_current_buf(source)
@@ -31,6 +32,15 @@ check(session ~= nil, "session did not start")
 check(vim.api.nvim_get_current_buf() ~= source, "source buffer was not replaced by a training buffer")
 check(vim.api.nvim_buf_get_lines(source, 0, -1, false)[1] == "hello world", "source buffer was modified")
 check(vim.api.nvim_win_is_valid(session.stats_window), "statistics float was not opened")
+check(session.stats_position:find("bottom", 1, true) ~= nil, "statistics float did not start away from the cursor")
+
+typing.toggle_stats()
+check(session.stats_hidden, "statistics float was not marked hidden")
+check(not session.stats_window, "statistics float window was retained after hiding")
+require("fast-typing.session").refresh(false)
+check(not session.stats_window, "periodic refresh reopened a hidden statistics float")
+typing.toggle_stats()
+check(vim.api.nvim_win_is_valid(session.stats_window), "statistics float did not reopen")
 
 vim.api.nvim_buf_set_lines(session.training_buffer, 0, -1, false, { "hello", "rust", "extra" })
 require("fast-typing.session").refresh(true)
@@ -65,6 +75,28 @@ check(unicode_stats.wrong_characters == 1, "Unicode mismatch was not counted cor
 typing.close()
 check(vim.api.nvim_get_current_buf() == source, "source buffer was not restored")
 check(typing.get_session() == nil, "closed session was retained")
+
+typing.setup({
+  auto_start_insert = false,
+  auto_finish = false,
+  float = { enabled = true, position = "auto" },
+})
+local long_source = vim.api.nvim_create_buf(true, false)
+local long_material = {}
+for index = 1, 40 do
+  long_material[index] = ("practice line %02d"):format(index)
+end
+vim.api.nvim_set_current_buf(long_source)
+vim.api.nvim_buf_set_lines(long_source, 0, -1, false, long_material)
+vim.bo[long_source].modified = false
+local long_session = typing.start()
+local initial_position = long_session.stats_position
+vim.api.nvim_win_set_cursor(0, { #long_material, 0 })
+vim.cmd("normal! zb")
+require("fast-typing.ui").reposition(long_session)
+check(initial_position:find("bottom", 1, true) ~= nil, "auto position should begin at the bottom")
+check(long_session.stats_position:find("top", 1, true) ~= nil, "auto position did not move above a low cursor")
+typing.close()
 
 typing.setup({
   auto_start_insert = false,

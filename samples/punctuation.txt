@@ -1,0 +1,6 @@
+At 8:30 a.m., Mira asked, "Is the second draft ready?"
+The reply was brief: "Almost—check sections 2, 5, and 11."
+Paths such as ./notes, ../archive, and ~/work require precision.
+Symbols matter in code: (a + b) * 3 != values[index].
+Email subject: Review #42 (priority: high; deadline: Friday).
+Accuracy first; speed follows when every mark feels familiar.

@@ -9,6 +9,7 @@ CONTENTS                                                   *fast-typing-contents
 4. Configuration                                     |fast-typing-configuration|
 5. Statistics                                        |fast-typing-statistics|
 6. Highlights                                        |fast-typing-highlights|
+7. Practice materials                                |fast-typing-materials|
 
 ===============================================================================
 1. INTRODUCTION                                    *fast-typing-introduction*
@@ -58,6 +59,10 @@ Leave Insert mode and use |:TypeStop| to pause. Use |:TypeClose| when done.
                                                 *:TypeStats*
 :TypeStats            Reopen or refresh the statistics window.
 
+                                                *:TypeStatsToggle*
+:TypeStatsToggle      Hide or show the statistics window without stopping the
+                      timer.
+
                                                 *:TypeClose*
 :TypeClose            Close training and restore the original source buffer.
 
@@ -75,7 +80,7 @@ Call setup once from your plugin configuration: >lua
       enabled = true,
       width = 38,
       border = "rounded",
-      position = "top_right",
+      position = "auto",
       row = 1,
       col = 1,
       title = " Fast Typing ",
@@ -86,7 +91,9 @@ Call setup once from your plugin configuration: >lua
     },
   })
 <
-float.position accepts top_left, top_right, bottom_left, or bottom_right.
+float.position accepts auto, top_left, top_right, bottom_left, or bottom_right.
+The default auto position selects the corner diagonally opposite the typing
+cursor. Use |:TypeStatsToggle| if no overlay is desirable.
 Mapping values may be empty strings. Practice mappings are buffer-local.
 
 Run `:checkhealth fast-typing` to verify the Neovim version and plugin modules.
@@ -113,5 +120,18 @@ FastTypingWrong           Wrong typed characters; links to DiagnosticError.
 FastTypingStats           Statistics window; links to NormalFloat.
 FastTypingStatsBorder     Statistics border; links to FloatBorder.
 FastTypingStatsTitle      Statistics title; links to FloatTitle.
+
+===============================================================================
+7. PRACTICE MATERIALS                                 *fast-typing-materials*
+
+The plugin repository includes original exercises in samples/:
+
+  prose-beginner.txt    Common words and rhythm.
+  punctuation.txt       Capitals, numbers, quotes, paths, and symbols.
+  lua-module.lua        Lua indentation and punctuation.
+  rust-stack.rs         Rust generics, types, and punctuation.
+
+Open a sample normally, then run |:TypeStart|. The samples are short enough to
+repeat with |:TypeRestart| while increasing the target gradually.
 
 vim:tw=78:ts=8:noet:ft=help:norl:

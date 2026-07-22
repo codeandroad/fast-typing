@@ -15,8 +15,7 @@ With lazy.nvim:
 
 ```lua
 {
-  dir = vim.fn.expand("~/Documents/Dev/nvim-plugins/fast-typing"),
-  name = "fast-typing.nvim",
+  "codeandroad/fast-typing",
   config = function()
     require("fast-typing").setup({
       target_wpm = 60,
@@ -40,6 +39,10 @@ require("fast-typing").setup()
 4. Leave Insert mode and run `:TypeStop` whenever you want to pause and freeze the result.
 5. Run `:TypeResume`, `:TypeRestart`, or `:TypeClose` as needed.
 
+The statistics float uses `position = "auto"` by default, so it moves to the
+corner diagonally opposite the cursor. Use `:TypeStatsToggle` whenever you want
+an entirely unobstructed editing area; timing continues while it is hidden.
+
 Your original buffer is never changed. `:TypeClose` restores it in the window where training started.
 
 ## Commands
@@ -51,6 +54,7 @@ Your original buffer is never changed. `:TypeClose` restores it in the window wh
 | `:TypeResume` | Resume editing and timing |
 | `:TypeRestart` | Clear the attempt and reset the timer |
 | `:TypeStats` | Reopen or refresh the statistics float |
+| `:TypeStatsToggle` | Hide or show the statistics float without stopping the timer |
 | `:TypeClose` | End the session and restore the source buffer |
 
 ## Configuration
@@ -65,7 +69,7 @@ require("fast-typing").setup({
     enabled = true,
     width = 38,
     border = "rounded",
-    position = "top_right", -- top_left, top_right, bottom_left, bottom_right
+    position = "auto", -- auto, top_left, top_right, bottom_left, bottom_right
     row = 1,
     col = 1,
     title = " Fast Typing ",
@@ -78,6 +82,18 @@ require("fast-typing").setup({
 ```
 
 Set a mapping to an empty string to disable it. All mappings are buffer-local and exist only in the practice buffer.
+
+## Included practice materials
+
+The [`samples`](samples) directory contains original prose, punctuation, Lua,
+and Rust exercises. Open any sample and run `:TypeStart`:
+
+```sh
+nvim samples/prose-beginner.txt
+```
+
+See [`samples/README.md`](samples/README.md) for focus areas and suggested WPM
+targets.
 
 ## Statistics
 

@@ -9,7 +9,7 @@ local defaults = {
     enabled = true,
     width = 38,
     border = "rounded",
-    position = "top_right",
+    position = "auto",
     row = 1,
     col = 1,
     title = " Fast Typing ",
@@ -37,13 +37,14 @@ function M.setup(options)
   positive_number("float.width", M.options.float.width)
 
   local positions = {
+    auto = true,
     top_left = true,
     top_right = true,
     bottom_left = true,
     bottom_right = true,
   }
   if not positions[M.options.float.position] then
-    error("fast-typing: float.position must be top_left, top_right, bottom_left, or bottom_right")
+    error("fast-typing: float.position must be auto, top_left, top_right, bottom_left, or bottom_right")
   end
 
   return M.options

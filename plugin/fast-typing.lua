@@ -45,3 +45,7 @@ end, { desc = "Close typing practice and restore the source buffer" })
 vim.api.nvim_create_user_command("TypeStats", function()
   plugin().stats()
 end, { desc = "Reopen or refresh the typing statistics window" })
+
+vim.api.nvim_create_user_command("TypeStatsToggle", function()
+  plugin().toggle_stats()
+end, { desc = "Hide or show the typing statistics window" })
